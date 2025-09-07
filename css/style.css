@@ -1,0 +1,41 @@
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(#5a6cf7, #77b2ea 60%, #33d6b0);
+      font-family: system-ui, sans-serif;
+    }
+
+    .carregamento {
+      width: 120px;
+      height: 120px;
+      position: relative;
+    }
+
+
+    .carregamento span {
+      position: absolute;
+      inset: 0;                 
+      display: flex;
+      justify-content: center;  
+      transform: rotate(calc(var(--i) * 30deg));
+    }
+
+    .carregamento span::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translateY(-5px);        
+      animation: blink 1.2s linear infinite;
+      animation-delay: calc(var(--i) * -0.1s);
+    }
+
+    @keyframes blink {
+      0%, 39%, 100% { opacity: 0.1; }
+      40% { opacity: 1; }
+    }
